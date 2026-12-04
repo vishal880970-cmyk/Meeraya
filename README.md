@@ -4,10 +4,10 @@ A luxury Indian ethnic & Indo-Western storefront built with React, TypeScript, T
 
 ## Features
 
-- **7 Interactive Procedural 3D Models**: 16-Kali Anarkali, Banarasi Katan Saree, 3-Piece Kurta Set, Chanderi Short Kurti, Chandbali & Jhumka Bridal Suite, Zardozi Mojari & Potli, and a kinetic Charkha Loom.
-- **5-Pedestal 3D Runway Pavilion**: Walk across five sculpted silhouettes with raycast hover elevation and click-to-focus camera glides.
-- **4 Live Couture Themes**: Ivory Atelier, Jaipur Terracotta, Jashn Midnight, and Emerald Durbar—updating page tokens, campaign lookbook photography, and 3D studio lighting simultaneously.
-- **Full E-Commerce Flow**: Category filters, price sorting, search, wishlist saving, size guide, and a persistent shopping bag with COD / UPI checkout.
+- **8 Interactive Procedural 3D Models**: 16-Kali Anarkali, Rajwada Bridal Lehenga, Banarasi Katan Saree, 3-Piece Kurta Set, Chanderi Short Kurti, Chandbali & Jhumka Bridal Suite, Zardozi Mojari & Potli, and a kinetic Charkha Loom.
+- **6-Pedestal 3D Runway Pavilion**: Walk across six sculpted silhouettes inside a carved Rajasthani Haveli colonnade with raycast hover elevation and click-to-focus camera glides.
+- **4 Live Couture Themes & 3 Studio Lighting Moods**: Ivory Atelier, Jaipur Terracotta, Jashn Midnight, and Emerald Durbar—plus Daylight, Runway, and Candlelight 3D lighting.
+- **Full E-Commerce Flow**: 9 signature products, category counts, price sorting, search, wishlist saving, size guide, and a persistent shopping bag with COD / UPI checkout.
 
 ## Local Development
 

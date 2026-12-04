@@ -26,25 +26,25 @@ import { MEERAYA_THEMES, getThemeById, type ThemeId } from './data/themes';
 
 const HERO_LOOKBOOK_SHOTS = [
   {
-    src: '/src/assets/images/hero_meeraya_ivory_1796361681539.jpg',
+    src: './src/assets/images/hero_meeraya_ivory_1796361681539.jpg',
     label: 'Chanderi Courtyard',
     caption: 'Morning Courtyard Edit · Jaipur',
     modelId: 'short_kurti' as Model3DId,
   },
   {
-    src: '/src/assets/images/product_anarkali_jashn_1796361683185.jpg',
+    src: './src/assets/images/product_anarkali_jashn_1796361683185.jpg',
     label: 'Gota-Patti Anarkali',
     caption: 'Festive Ghera Edit · Amber Fort',
     modelId: 'anarkali' as Model3DId,
   },
   {
-    src: '/src/assets/images/hero_meeraya_midnight_1796361682623.jpg',
+    src: './src/assets/images/hero_meeraya_midnight_1796361682623.jpg',
     label: 'Midnight Zardozi',
     caption: 'Candlelight Couture · Udaipur',
     modelId: 'lehenga_bridal' as Model3DId,
   },
   {
-    src: '/src/assets/images/product_banarasi_saree_1796361684104.jpg',
+    src: './src/assets/images/product_banarasi_saree_1796361684104.jpg',
     label: 'Katan Banarasi',
     caption: 'Heirloom Loom Archive · Varanasi',
     modelId: 'saree' as Model3DId,

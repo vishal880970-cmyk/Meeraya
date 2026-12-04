@@ -195,7 +195,7 @@ export const PRODUCTS: Product[] = [
     deliveryNote: 'Dispatches in 24 hrs',
     description:
       'Breathable everyday short kurti carved with traditional Bagru indigo motifs, notched mandarin collar, and relaxed 3/4 sleeves tailored to pair effortlessly with wide-leg trousers or denim.',
-    image: '/src/assets/images/product_short_kurti_1796361684144.jpg',
+    image: './src/assets/images/product_short_kurti_1796361684144.jpg',
     model3DId: 'short_kurti',
     defaultFabricId: 'indigo_block',
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
@@ -212,7 +212,7 @@ export const PRODUCTS: Product[] = [
     deliveryNote: 'Ready to Ship',
     description:
       'Three-piece sage-ivory ensemble featuring delicate floral aari embroidery across the yoke, straight-cut tapered trousers with pin-tuck hems, and a scalloped sheer organza dupatta.',
-    image: '/src/assets/images/product_kurta_set_1796361682549.jpg',
+    image: './src/assets/images/product_kurta_set_1796361682549.jpg',
     model3DId: 'kurta_set',
     defaultFabricId: 'chanderi_ivory',
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
@@ -229,7 +229,7 @@ export const PRODUCTS: Product[] = [
     deliveryNote: 'Made to Order · 5 Days',
     description:
       'Floor-grazing 16-kalidar tiered Anarkali crafted in terracotta crimson Chanderi, finished with hand-beaten antique gold gota-patti borders and a matching gossamer dupatta.',
-    image: '/src/assets/images/product_anarkali_jashn_1796361683185.jpg',
+    image: './src/assets/images/product_anarkali_jashn_1796361683185.jpg',
     model3DId: 'anarkali',
     defaultFabricId: 'jaipur_terracotta',
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
@@ -246,7 +246,7 @@ export const PRODUCTS: Product[] = [
     deliveryNote: 'Heirloom Packaging',
     description:
       'Handwoven over eighteen loom-days in Varanasi, this emerald Katan silk saree features dense shikargah floral motifs and a wide antique gold zari pallu with unstitched silk blouse fabric.',
-    image: '/src/assets/images/product_banarasi_saree_1796361684104.jpg',
+    image: './src/assets/images/product_banarasi_saree_1796361684104.jpg',
     model3DId: 'saree',
     defaultFabricId: 'banarasi_emerald',
     sizes: ['Free Size (5.5m + 0.9m Blouse)'],
@@ -263,7 +263,7 @@ export const PRODUCTS: Product[] = [
     deliveryNote: 'Ready to Ship',
     description:
       'Evening couture Anarkali cut in deep charcoal silk with hand-knotted gold dabka and resham embroidery across the bodice and hemline, paired with a gossamer bordered dupatta.',
-    image: '/src/assets/images/hero_meeraya_midnight_1796361682623.jpg',
+    image: './src/assets/images/hero_meeraya_midnight_1796361682623.jpg',
     model3DId: 'anarkali',
     defaultFabricId: 'jashn_obsidian',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
@@ -280,7 +280,7 @@ export const PRODUCTS: Product[] = [
     deliveryNote: 'Dispatches in 24 hrs',
     description:
       'Luminous sunlit ivory short kurti woven with subtle zari butis along the placket and cuffs, styled with breathable tailored ecru linen trousers for effortless day-to-evening dressing.',
-    image: '/src/assets/images/hero_meeraya_ivory_1796361681539.jpg',
+    image: './src/assets/images/hero_meeraya_ivory_1796361681539.jpg',
     model3DId: 'short_kurti',
     defaultFabricId: 'chanderi_ivory',
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],

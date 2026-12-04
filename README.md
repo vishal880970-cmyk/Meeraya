@@ -1,11 +1,35 @@
-<div align="center">
+# Meeraya — Handcrafted Indian Couture & 3D Atelier
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A luxury Indian ethnic & Indo-Western storefront built with React, TypeScript, Tailwind CSS, and Three.js.
 
-  <h1>Built with AI Studio</h2>
+## Features
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **7 Interactive Procedural 3D Models**: 16-Kali Anarkali, Banarasi Katan Saree, 3-Piece Kurta Set, Chanderi Short Kurti, Chandbali & Jhumka Bridal Suite, Zardozi Mojari & Potli, and a kinetic Charkha Loom.
+- **5-Pedestal 3D Runway Pavilion**: Walk across five sculpted silhouettes with raycast hover elevation and click-to-focus camera glides.
+- **4 Live Couture Themes**: Ivory Atelier, Jaipur Terracotta, Jashn Midnight, and Emerald Durbar—updating page tokens, campaign lookbook photography, and 3D studio lighting simultaneously.
+- **Full E-Commerce Flow**: Category filters, price sorting, search, wishlist saving, size guide, and a persistent shopping bag with COD / UPI checkout.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Local Development
 
-</div>
+```bash
+npm install
+npm run dev
+```
+
+## Deploy to GitHub & Attach a Custom Domain
+
+### Option A: GitHub Pages (Included Workflow)
+
+1. Push this repository to GitHub on the `main` branch.
+2. In your GitHub repository, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. The included `.github/workflows/deploy.yml` workflow will automatically build `dist/` and publish your site.
+4. To attach your custom domain (e.g., `meeraya.com`):
+   - Enter your domain in **Settings → Pages → Custom domain** and save (or create a `public/CNAME` file containing `yourdomain.com`).
+   - Add the DNS records at your domain registrar pointing to GitHub Pages (`A` records to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and a `CNAME` record for `www` pointing to `<your-username>.github.io`).
+   - Enable **Enforce HTTPS** once DNS propagates.
+
+### Option B: Vercel / Cloudflare Pages / Netlify
+
+1. Import the GitHub repository into Vercel, Cloudflare Pages, or Netlify.
+2. Set Build Command to `npm run build` and Output Directory to `dist`.
+3. Add your custom domain in the project's **Domains** settings.

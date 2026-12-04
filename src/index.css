@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+[data-theme="ivory"] {
+  --bg-canvas: #faf8f5;
+  --bg-surface: #f2ede4;
+  --bg-elevated: #ffffff;
+  --bg-dock: rgba(255, 253, 249, 0.94);
+  --text-primary: #181715;
+  --text-secondary: #534d44;
+  --text-muted: #7a7267;
+  --border-subtle: rgba(24, 23, 21, 0.11);
+  --accent: #8c621c;
+  --accent-hover: #734f14;
+  --accent-fg: #ffffff;
+  --media-backdrop: #ebe4d8;
+}
+
+[data-theme="terracotta"] {
+  --bg-canvas: #f7f1ea;
+  --bg-surface: #eee3d7;
+  --bg-elevated: #fdfaf6;
+  --bg-dock: rgba(253, 249, 243, 0.94);
+  --text-primary: #241614;
+  --text-secondary: #5d433e;
+  --text-muted: #82655f;
+  --border-subtle: rgba(36, 22, 20, 0.12);
+  --accent: #9c3829;
+  --accent-hover: #802b1f;
+  --accent-fg: #ffffff;
+  --media-backdrop: #e6d7c8;
+}
+
+[data-theme="midnight"] {
+  --bg-canvas: #0f0e12;
+  --bg-surface: #17151c;
+  --bg-elevated: #1e1b24;
+  --bg-dock: rgba(24, 22, 29, 0.94);
+  --text-primary: #f4f1ea;
+  --text-secondary: #c5bfb4;
+  --text-muted: #938c82;
+  --border-subtle: rgba(244, 241, 234, 0.12);
+  --accent: #d4af37;
+  --accent-hover: #e2c152;
+  --accent-fg: #121014;
+  --media-backdrop: #1b1821;
+}
+
+[data-theme="emerald"] {
+  --bg-canvas: #0a1712;
+  --bg-surface: #11221b;
+  --bg-elevated: #162b22;
+  --bg-dock: rgba(17, 34, 27, 0.94);
+  --text-primary: #f2efe9;
+  --text-secondary: #bed0c6;
+  --text-muted: #8aa396;
+  --border-subtle: rgba(242, 239, 233, 0.13);
+  --accent: #c9a242;
+  --accent-hover: #dbb557;
+  --accent-fg: #0b1611;
+  --media-backdrop: #132820;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

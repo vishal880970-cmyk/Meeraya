@@ -1,0 +1,6 @@
+{
+  "name": "Meeraya",
+  "description": "Handcrafted Indian ethnic and Indo-Western luxury couture storefront featuring interactive 3D garment showcases and curated seasonal palettes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

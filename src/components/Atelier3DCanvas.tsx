@@ -768,23 +768,16 @@ export default function Atelier3DCanvas({
           <p className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
             {activeModelSpec.partCountLabel} · {activeModelSpec.craftTechnique}
           </p>
-          {onShopModel &&
-            modelId !== 'charkha_loom' &&
-            modelId !== 'lehenga_bridal' && (
-              <button
-                type="button"
-                onClick={() => onShopModel(modelId)}
-                className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold underline underline-offset-4 cursor-pointer"
-                style={{ color: 'var(--accent)' }}
-              >
-                <ShoppingBag className="w-3 h-3" />
-                Shop Matching Piece
-              </button>
-            )}
-          {modelId === 'lehenga_bridal' && (
-            <p className="mt-1.5 text-[11px] font-medium" style={{ color: 'var(--accent)' }}>
-              Atelier Bridal Exclusive · Made to Measure
-            </p>
+          {onShopModel && modelId !== 'charkha_loom' && (
+            <button
+              type="button"
+              onClick={() => onShopModel(modelId)}
+              className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold underline underline-offset-4 cursor-pointer"
+              style={{ color: 'var(--accent)' }}
+            >
+              <ShoppingBag className="w-3 h-3" />
+              Shop Matching Piece
+            </button>
           )}
         </div>
 

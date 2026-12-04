@@ -51,6 +51,20 @@ const HERO_LOOKBOOK_SHOTS = [
   },
 ];
 
+const CRAFT_HOUSES: Array<{
+  house: string;
+  region: string;
+  modelId: Model3DId;
+  fabricId: string;
+}> = [
+  { house: '16-Kali Gota', region: 'Jaipur Atelier', modelId: 'anarkali', fabricId: 'jaipur_terracotta' },
+  { house: 'Bridal Zardozi', region: 'Rajwada Craft', modelId: 'lehenga_bridal', fabricId: 'jaipur_terracotta' },
+  { house: 'Katan Silk', region: 'Varanasi Looms', modelId: 'saree', fabricId: 'banarasi_emerald' },
+  { house: 'Kashmiri Aari', region: 'Srinagar & Jaipur', modelId: 'kurta_set', fabricId: 'chanderi_ivory' },
+  { house: 'Dabu Hand-Block', region: 'Bagru Cambric', modelId: 'short_kurti', fabricId: 'indigo_block' },
+  { house: 'Bikaner Jadau', region: 'Heirloom Filigree', modelId: 'jhumka_bridal', fabricId: 'jashn_obsidian' },
+];
+
 type SortOption = 'featured' | 'price-asc' | 'price-desc';
 
 const TESTIMONIALS = [
@@ -520,6 +534,44 @@ export default function App() {
           </div>
         </section>
 
+        {/* REGIONAL ARTISAN GUILD SELECTOR BAR */}
+        <section
+          aria-label="Regional Indian Craft Houses"
+          className="border-t"
+          style={{
+            backgroundColor: 'var(--bg-elevated)',
+            borderColor: 'var(--border-subtle)',
+          }}
+        >
+          <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {CRAFT_HOUSES.map((item) => {
+              const isSelected = heroModelId === item.modelId;
+              return (
+                <a
+                  key={item.house}
+                  href="#atelier"
+                  onClick={() => {
+                    setHeroModelId(item.modelId);
+                    setHeroFabricId(item.fabricId);
+                  }}
+                  className="group px-3 py-2 rounded-lg border transition-colors text-left"
+                  style={{
+                    backgroundColor: isSelected ? 'var(--bg-surface)' : 'transparent',
+                    borderColor: isSelected ? 'var(--accent)' : 'var(--border-subtle)',
+                  }}
+                >
+                  <p className="text-xs font-semibold truncate" style={{ color: 'var(--text-primary)' }}>
+                    {item.house}
+                  </p>
+                  <p className="text-[11px] truncate" style={{ color: 'var(--text-muted)' }}>
+                    {item.region}
+                  </p>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+
         {/* SECTION 2: FULL-WIDTH INTERACTIVE 3D COUTURE ATELIER */}
         <section
           id="atelier"
@@ -695,6 +747,10 @@ export default function App() {
           >
             {CATEGORIES.map((category) => {
               const active = category === selectedCategory;
+              const count =
+                category === 'All'
+                  ? PRODUCTS.length
+                  : PRODUCTS.filter((p) => p.category === category).length;
               return (
                 <button
                   key={category}
@@ -709,7 +765,8 @@ export default function App() {
                     boxShadow: active ? '0 1px 3px rgba(0,0,0,0.08)' : 'none',
                   }}
                 >
-                  {category}
+                  {category}{' '}
+                  <span className="tabular-nums opacity-70">({count})</span>
                 </button>
               );
             })}
@@ -727,7 +784,7 @@ export default function App() {
                 No matching garments found
               </p>
               <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
-                Clear your search filter or switch to All Collections to view all eight pieces.
+                Clear your search filter or switch to All Collections to view all nine pieces.
               </p>
               <button
                 type="button"
@@ -774,7 +831,7 @@ export default function App() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-                  Interactive Runway Gallery · Five Sculpted Silhouettes
+                  Interactive Runway Gallery · Six Sculpted Silhouettes
                 </p>
                 <h2 className="font-display text-3xl md:text-4xl font-semibold mt-1 text-balance">
                   Walk the Meeraya 3D Pavilion

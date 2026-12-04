@@ -49,7 +49,7 @@ export interface Product {
   deliveryNote: string;
   description: string;
   image?: string;
-  svgVariant?: 'chandbali' | 'mojari';
+  svgVariant?: 'chandbali' | 'mojari' | 'lehenga';
   model3DId: Model3DId;
   defaultFabricId: string;
   sizes: string[];
@@ -317,6 +317,23 @@ export const PRODUCTS: Product[] = [
     model3DId: 'mojari_potli',
     defaultFabricId: 'jaipur_terracotta',
     sizes: ['EU 36', 'EU 37', 'EU 38', 'EU 39', 'EU 40', 'EU 41'],
+  },
+  {
+    id: 'rajwada-bridal-lehenga',
+    sku: 'MRY-BL-701',
+    name: 'Rajwada Crimson Zardozi Bridal Lehenga',
+    category: 'Bridal Craft',
+    priceInr: 28500,
+    fabricNote: 'Raw Silk Velvet · Double Can-Can · Latkans',
+    craftOrigin: 'Jaipur Royal Atelier',
+    deliveryNote: 'Made to Measure · 12 Days',
+    description:
+      'Regal multi-panel bridal lehenga tailored with scalloped velvet choli, 24-motif temple zardozi kamarbandh, swinging pearl latkans, and a gossamer embroidered veil dupatta.',
+    svgVariant: 'lehenga',
+    model3DId: 'lehenga_bridal',
+    defaultFabricId: 'jaipur_terracotta',
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'Custom Fit'],
+    featuredTag: 'Couture Bridal',
   },
 ];
 

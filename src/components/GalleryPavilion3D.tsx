@@ -10,7 +10,12 @@ import {
   type Product,
 } from '../data/catalog';
 import type { ThemeConfig } from '../data/themes';
-import { buildCoutureModel } from '../three/coutureModels';
+import {
+  buildCoutureModel,
+  buildHaveliBackdrop,
+  createGoldenMotes,
+  type CoutureModelBundle,
+} from '../three/coutureModels';
 import { getContactShadowTexture } from '../three/proceduralTextures';
 import {
   detectSoftwareGl,
@@ -35,45 +40,54 @@ const PAVILION_SLOTS: PavilionSlot[] = [
     modelId: 'short_kurti',
     fabricId: 'indigo_block',
     productId: 'noor-short-kurti',
-    x: -3.8,
-    z: 0.42,
-    title: 'Bagru Short Kurti',
+    x: -4.45,
+    z: 0.65,
+    title: 'Bagru Kurti',
   },
   {
     id: 'slot-kurta-set',
     modelId: 'kurta_set',
     fabricId: 'chanderi_ivory',
     productId: 'aanya-kurta-set',
-    x: -1.9,
-    z: -0.14,
-    title: '3-Piece Kurta Set',
+    x: -2.65,
+    z: -0.05,
+    title: '3-Piece Set',
   },
   {
     id: 'slot-anarkali',
     modelId: 'anarkali',
     fabricId: 'jaipur_terracotta',
     productId: 'jashn-gota-anarkali',
-    x: 0,
-    z: -0.45,
+    x: -0.9,
+    z: -0.46,
     title: '16-Kali Anarkali',
+  },
+  {
+    id: 'slot-lehenga',
+    modelId: 'lehenga_bridal',
+    fabricId: 'jaipur_terracotta',
+    productId: 'rajwada-bridal-lehenga',
+    x: 0.9,
+    z: -0.46,
+    title: 'Bridal Lehenga',
   },
   {
     id: 'slot-saree',
     modelId: 'saree',
     fabricId: 'banarasi_emerald',
     productId: 'kashi-katan-saree',
-    x: 1.9,
-    z: -0.14,
-    title: 'Banarasi Katan Saree',
+    x: 2.65,
+    z: -0.05,
+    title: 'Banarasi Saree',
   },
   {
     id: 'slot-bridal',
     modelId: 'jhumka_bridal',
     fabricId: 'jashn_obsidian',
     productId: 'nazakat-chandbali-suite',
-    x: 3.8,
-    z: 0.42,
-    title: 'Kundan Bridal Suite',
+    x: 4.45,
+    z: 0.65,
+    title: 'Kundan Suite',
   },
 ];
 
@@ -122,6 +136,17 @@ export default function GalleryPavilion3D({
     plinths: THREE.Mesh[];
     rims: THREE.Mesh[];
     floor: THREE.Mesh;
+    runwayRing: THREE.Mesh;
+    haveli: {
+      group: THREE.Group;
+      stoneMat: THREE.MeshStandardMaterial;
+      brassMat: THREE.MeshStandardMaterial;
+    };
+    motes: {
+      points: THREE.Points;
+      material: THREE.PointsMaterial;
+      basePositions: Float32Array;
+    };
     requestRender: () => void;
     resumeLoop: () => void;
   } | null>(null);
@@ -158,8 +183,8 @@ export default function GalleryPavilion3D({
 
     const w = mountEl.clientWidth || 1000;
     const h = mountEl.clientHeight || 460;
-    const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 60);
-    camera.position.set(0, 2.25, 6.6);
+    const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 65);
+    camera.position.set(0, 2.35, 7.6);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.set(0, 1.0, -0.1);
@@ -168,7 +193,7 @@ export default function GalleryPavilion3D({
     // CRITICAL: Keep enableZoom false so wheel scroll ALWAYS scrolls the webpage cleanly!
     controls.enableZoom = false;
     controls.minDistance = 2.8;
-    controls.maxDistance = 10.5;
+    controls.maxDistance = 12;
     controls.minPolarAngle = 0.25;
     controls.maxPolarAngle = Math.PI * 0.49;
 
@@ -186,8 +211,8 @@ export default function GalleryPavilion3D({
     keyLight.position.set(4, 7, 5);
     keyLight.castShadow = !isSoftwareGl;
     keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.camera.left = -6;
-    keyLight.shadow.camera.right = 6;
+    keyLight.shadow.camera.left = -6.5;
+    keyLight.shadow.camera.right = 6.5;
     keyLight.shadow.camera.top = 4;
     keyLight.shadow.camera.bottom = -4;
     keyLight.shadow.bias = -0.0005;
@@ -201,11 +226,11 @@ export default function GalleryPavilion3D({
     scene.add(rimLight);
 
     const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(20, 48),
+      new THREE.CircleGeometry(22, 48),
       new THREE.MeshStandardMaterial({
         color: theme.studio3D.sceneBg,
-        roughness: 0.9,
-        metalness: 0.02,
+        roughness: 0.88,
+        metalness: 0.03,
       }),
     );
     floor.rotation.x = -Math.PI / 2;
@@ -213,9 +238,34 @@ export default function GalleryPavilion3D({
     floor.receiveShadow = true;
     scene.add(floor);
 
+    const runwayRing = new THREE.Mesh(
+      new THREE.RingGeometry(4.15, 4.24, 72),
+      new THREE.MeshStandardMaterial({
+        color: theme.studio3D.pedestalRimColor,
+        roughness: 0.3,
+        metalness: 0.85,
+      }),
+    );
+    runwayRing.rotation.x = -Math.PI / 2;
+    runwayRing.position.set(0, -0.174, 3.6);
+    scene.add(runwayRing);
+
+    const haveli = buildHaveliBackdrop(
+      theme.studio3D.pedestalColor,
+      theme.studio3D.pedestalRimColor,
+    );
+    haveli.group.scale.setScalar(1.48);
+    haveli.group.position.set(0, 0, -1.65);
+    scene.add(haveli.group);
+
+    const motes = createGoldenMotes(theme.studio3D.pedestalRimColor);
+    motes.points.scale.set(2.4, 1.15, 1.35);
+    scene.add(motes.points);
+
     const plinths: THREE.Mesh[] = [];
     const rims: THREE.Mesh[] = [];
     const modelHolders: THREE.Group[] = [];
+    const bundles: CoutureModelBundle[] = [];
     const raycastProxies: THREE.Mesh[] = [];
     const shadowTex = getContactShadowTexture();
 
@@ -268,6 +318,7 @@ export default function GalleryPavilion3D({
       bundle.group.position.set(slot.x, 0, slot.z);
       scene.add(bundle.group);
       modelHolders.push(bundle.group);
+      bundles.push(bundle);
 
       const proxy = new THREE.Mesh(
         new THREE.CylinderGeometry(0.78, 0.78, 2.2, 10),
@@ -406,13 +457,42 @@ export default function GalleryPavilion3D({
       modelHolders.forEach((holder, idx) => {
         const isHighlighted =
           idx === selectedIdxRef.current || idx === hoveredIdxRef.current;
-        const targetY = isHighlighted ? 0.12 : 0;
-        const targetScale = isHighlighted ? 1.05 : 1.0;
+        const targetY = isHighlighted ? 0.14 : 0;
+        const targetScale = isHighlighted ? 1.06 : 1.0;
         holder.position.y = THREE.MathUtils.damp(holder.position.y, targetY, 7, dt);
         const s = THREE.MathUtils.damp(holder.scale.x, targetScale, 7, dt);
         holder.scale.setScalar(s);
-        holder.rotation.y += dt * (idx === selectedIdxRef.current ? 0.52 : 0.14);
+        holder.rotation.y += dt * (idx === selectedIdxRef.current ? 0.56 : 0.16);
+
+        const b = bundles[idx];
+        if (b?.animatedParts.dupatta) {
+          b.animatedParts.dupatta.rotation.z = Math.sin(now * 0.0014 + idx) * 0.024;
+        }
+        if (b?.animatedParts.tassels) {
+          b.animatedParts.tassels.forEach((t, tIdx) => {
+            t.rotation.z = Math.sin(now * 0.0022 + tIdx * 0.9) * 0.06;
+          });
+        }
+        if (b?.animatedParts.earrings) {
+          b.animatedParts.earrings.forEach((e, eIdx) => {
+            e.rotation.z = Math.sin(now * 0.002) * 0.045 * (eIdx === 0 ? 1 : -1);
+          });
+        }
       });
+
+      const posAttr = motes.points.geometry.getAttribute(
+        'position',
+      ) as THREE.BufferAttribute;
+      const arr = posAttr.array as Float32Array;
+      const base = motes.basePositions;
+      const timeSec = now * 0.0005;
+      for (let i = 0; i < arr.length; i += 3) {
+        const phase = i * 0.19;
+        arr[i] = base[i] + Math.sin(timeSec + phase) * 0.08;
+        arr[i + 1] = ((base[i + 1] + timeSec * 0.2 + phase * 0.04) % 2.6) + 0.08;
+        arr[i + 2] = base[i + 2] + Math.cos(timeSec * 0.8 + phase) * 0.08;
+      }
+      posAttr.needsUpdate = true;
 
       if (camFocusRef.current.active) {
         camera.position.x = THREE.MathUtils.damp(
@@ -489,6 +569,9 @@ export default function GalleryPavilion3D({
       plinths,
       rims,
       floor,
+      runwayRing,
+      haveli,
+      motes,
       requestRender,
       resumeLoop,
     };
@@ -558,6 +641,12 @@ export default function GalleryPavilion3D({
     refs.hemiLight.groundColor.setHex(s.hemiGroundColor);
     refs.rimLight.color.setHex(s.rimLightColor);
     (refs.floor.material as THREE.MeshStandardMaterial).color.setHex(s.sceneBg);
+    (refs.runwayRing.material as THREE.MeshStandardMaterial).color.setHex(
+      s.pedestalRimColor,
+    );
+    refs.haveli.stoneMat.color.setHex(s.pedestalColor);
+    refs.haveli.brassMat.color.setHex(s.pedestalRimColor);
+    refs.motes.material.color.setHex(s.pedestalRimColor);
     refs.plinths.forEach((p) => {
       (p.material as THREE.MeshStandardMaterial).color.setHex(s.pedestalColor);
     });
@@ -581,7 +670,7 @@ export default function GalleryPavilion3D({
   };
 
   const handleResetOverview = () => {
-    camFocusRef.current.pos.set(0, 2.25, 6.6);
+    camFocusRef.current.pos.set(0, 2.35, 7.6);
     camFocusRef.current.target.set(0, 1.0, -0.1);
     camFocusRef.current.active = true;
     sceneRefs.current?.requestRender();
@@ -612,7 +701,7 @@ export default function GalleryPavilion3D({
         <div
           ref={mountRef}
           className="w-full h-full"
-          aria-label="Meeraya 3D Runway Pavilion featuring 5 sculpted couture pieces"
+          aria-label="Meeraya 3D Runway Pavilion featuring 6 sculpted couture pieces"
         />
 
         {/* Top-right Zoom buttons (never traps page scroll!) */}

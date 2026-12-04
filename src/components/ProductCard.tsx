@@ -55,6 +55,13 @@ export default function ProductCard({
           </div>
         )}
 
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/65 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-between text-white">
+          <span className="text-[11px] font-medium tracking-wide">
+            Interactive 360° Studio
+          </span>
+          <span className="text-[11px] font-semibold">Inspect →</span>
+        </div>
+
         <button
           type="button"
           onClick={(e) => {

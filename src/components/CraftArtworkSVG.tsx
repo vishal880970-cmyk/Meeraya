@@ -1,8 +1,121 @@
 interface CraftArtworkSVGProps {
-  variant: 'chandbali' | 'mojari';
+  variant: 'chandbali' | 'mojari' | 'lehenga';
 }
 
 export default function CraftArtworkSVG({ variant }: CraftArtworkSVGProps) {
+  if (variant === 'lehenga') {
+    return (
+      <svg
+        viewBox="0 0 400 300"
+        className="w-full h-full object-cover"
+        aria-label="Rajwada Crimson Zardozi Bridal Lehenga editorial illustration"
+      >
+        <defs>
+          <radialGradient id="lehengaBg" cx="50%" cy="40%" r="70%">
+            <stop offset="0%" stopColor="#3c1b1d" />
+            <stop offset="100%" stopColor="#160c0e" />
+          </radialGradient>
+          <linearGradient id="crimsonSilk" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#b93e2e" />
+            <stop offset="55%" stopColor="#8d241b" />
+            <stop offset="100%" stopColor="#581410" />
+          </linearGradient>
+          <linearGradient id="bridalZari" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#f8e3a3" />
+            <stop offset="50%" stopColor="#d1a243" />
+            <stop offset="100%" stopColor="#8d6219" />
+          </linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#lehengaBg)" />
+
+        {/* Carved Mehrab Arch Backdrop */}
+        <path
+          d="M78 282 V112 C78 60 138 30 200 24 C262 30 322 60 322 112 V282"
+          fill="none"
+          stroke="url(#bridalZari)"
+          strokeOpacity="0.34"
+          strokeWidth="1.6"
+        />
+        <path
+          d="M94 282 V118 C94 76 144 48 200 42 C256 48 306 76 306 118 V282"
+          fill="none"
+          stroke="url(#bridalZari)"
+          strokeOpacity="0.16"
+          strokeWidth="1"
+        />
+
+        {/* Sheer Veil Halo */}
+        <path
+          d="M158 70 C105 92 84 176 92 246 C112 242 132 224 146 205"
+          fill="#f7d8b5"
+          fillOpacity="0.12"
+          stroke="url(#bridalZari)"
+          strokeOpacity="0.5"
+          strokeWidth="1.2"
+        />
+
+        {/* Sculpted Zardozi Choli */}
+        <path
+          d="M168 62 L232 62 L222 106 L178 106 Z"
+          fill="url(#crimsonSilk)"
+          stroke="url(#bridalZari)"
+          strokeWidth="1.8"
+        />
+        <path
+          d="M180 62 Q200 84 220 62"
+          fill="none"
+          stroke="url(#bridalZari)"
+          strokeWidth="2.4"
+        />
+
+        {/* Broad Zardozi Kamarbandh Waistband */}
+        <rect
+          x="173"
+          y="107"
+          width="54"
+          height="11"
+          rx="2"
+          fill="url(#bridalZari)"
+        />
+
+        {/* Flared Can-Can Kalidar Skirt */}
+        <path
+          d="M174 118 L112 264 Q200 280 288 264 L226 118 Z"
+          fill="url(#crimsonSilk)"
+          stroke="url(#bridalZari)"
+          strokeWidth="1.6"
+        />
+
+        {/* Kali vertical golden flutes */}
+        {[-36, -18, 0, 18, 36].map((dx) => (
+          <line
+            key={dx}
+            x1={200 + dx * 0.48}
+            y1="120"
+            x2={200 + dx * 1.95}
+            y2="258"
+            stroke="url(#bridalZari)"
+            strokeOpacity="0.48"
+            strokeWidth="1.2"
+          />
+        ))}
+
+        {/* Deep Zardozi Hem Border */}
+        <path
+          d="M120 245 Q200 262 280 245 L288 264 Q200 280 112 264 Z"
+          fill="url(#bridalZari)"
+          fillOpacity="0.88"
+        />
+
+        {/* Latkan Tassel Drops */}
+        <line x1="230" y1="118" x2="246" y2="154" stroke="url(#bridalZari)" strokeWidth="1.5" />
+        <circle cx="246" cy="158" r="4" fill="url(#bridalZari)" />
+        <line x1="230" y1="118" x2="238" y2="164" stroke="url(#bridalZari)" strokeWidth="1.2" />
+        <circle cx="238" cy="168" r="3" fill="#faf2e2" />
+      </svg>
+    );
+  }
+
   if (variant === 'chandbali') {
     return (
       <svg

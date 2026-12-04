@@ -21,8 +21,8 @@ npm run dev
 ### Option A: GitHub Pages (Included Workflow)
 
 1. Push this repository to GitHub on the `main` branch.
-2. The included `.github/workflows/deploy.yml` workflow will automatically build `dist/` and push it to the `gh-pages` branch.
-3. In your GitHub repository, go to **Settings → Pages**, set **Source** to **Deploy from a branch**, choose **`gh-pages`** and **`/ (root)`**, and click **Save**.
+2. In your GitHub repository, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. The included `.github/workflows/deploy.yml` workflow will automatically build `dist/` and publish it directly to GitHub Pages.
 4. To attach your custom domain (e.g., `meeraya.com`):
    - Enter your domain in **Settings → Pages → Custom domain** and save.
    - Add the DNS records at your domain registrar pointing to GitHub Pages (`A` records to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and a `CNAME` record for `www` pointing to `<your-username>.github.io`).
